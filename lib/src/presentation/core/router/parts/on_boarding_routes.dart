@@ -1,6 +1,6 @@
 part of '../router.dart';
 
-List<GoRoute> _onboardingRoutes(Ref ref) {
+List<GoRoute> _onboardingRoutes() {
   return [
     GoRoute(
       path: Routes.splash,

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../core/extensions/riverpod_extensions.dart';
+import '../../../core/di/dependency_injection.dart';
 import '../../../core/logger/log.dart';
 import '../../features/authentication/forgot_password/view/create_new_password_page.dart';
 import '../../features/authentication/forgot_password/view/email_verification_page.dart';
@@ -16,22 +16,22 @@ import '../../features/profile/view/profile_page.dart';
 import '../../features/splash/view/splash_page.dart';
 import '../widgets/app_startup/startup_widget.dart';
 import '../widgets/navigation_shell.dart';
-import 'router_state/router_state_provider.dart';
+import 'router_state/router_state_controller.dart';
 import 'routes.dart';
 
 part 'parts/authentication_routes.dart';
 part 'parts/on_boarding_routes.dart';
 part 'parts/shell_routes.dart';
-part 'router.g.dart';
 
-final _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'Root');
+late final GoRouter appRouter;
 
-@Riverpod(keepAlive: true)
-GoRouter goRouter(Ref ref) {
+GoRouter createAppRouter() {
+  final routerState = Get.find<RouterStateController>();
+
   return GoRouter(
-    navigatorKey: _rootNavigatorKey,
+    navigatorKey: rootNavigatorKey,
     debugLogDiagnostics: true,
-    refreshListenable: ref.asListenable(routerStateProvider),
+    refreshListenable: routerState.listenable,
     initialLocation: Routes.initial,
     redirect: (context, state) {
       Log.info('Redirecting to ${state.uri}');
@@ -40,7 +40,7 @@ GoRouter goRouter(Ref ref) {
         Routes.onboarding,
         Routes.splash,
       ].contains(state.uri.path)) {
-        return ref.asListenable(routerStateProvider).value;
+        return routerState.listenable.value;
       }
       return null;
     },
@@ -57,9 +57,9 @@ GoRouter goRouter(Ref ref) {
           );
         },
       ),
-      ..._onboardingRoutes(ref),
-      ..._authenticationRoutes(ref),
-      _shellRoutes(ref),
+      ..._onboardingRoutes(),
+      ..._authenticationRoutes(),
+      _shellRoutes(),
     ],
   );
 }

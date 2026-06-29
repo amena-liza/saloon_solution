@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:get/get.dart';
 
-import '../../application_state/startup_provider/app_startup_provider.dart';
+import '../../application_state/startup_controller/app_startup_controller.dart';
 import 'startup_error_widget.dart';
 
-class AppStartupWidget extends ConsumerWidget {
+class AppStartupWidget extends StatelessWidget {
   const AppStartupWidget({
     super.key,
     required this.loading,
@@ -15,18 +15,22 @@ class AppStartupWidget extends ConsumerWidget {
   final Widget loaded;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final appStartupState = ref.watch(appStartupProvider);
+  Widget build(BuildContext context) {
+    final controller = Get.find<AppStartupController>();
 
-    return appStartupState.when(
-      loading: () => loading,
-      error: (error, stackTrace) {
+    return Obx(() {
+      if (controller.isLoading.value) {
+        return loading;
+      }
+
+      if (controller.error.value != null) {
         return AppStartupErrorWidget(
-          errorMessage: error.toString(),
-          onRetry: () => ref.invalidate(appStartupProvider),
+          errorMessage: controller.error.value.toString(),
+          onRetry: controller.startUp,
         );
-      },
-      data: (_) => loaded,
-    );
+      }
+
+      return loaded;
+    });
   }
 }

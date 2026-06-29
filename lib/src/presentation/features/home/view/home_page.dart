@@ -1,42 +1,57 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/app_localization.dart';
-import '../../../core/application_state/logout_provider/logout_provider.dart';
+import '../../../core/application_state/logout_controller/logout_controller.dart';
 import '../../../core/router/routes.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/loading_indicator.dart';
 
-class HomePage extends ConsumerStatefulWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
   @override
-  ConsumerState<HomePage> createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends ConsumerState<HomePage> {
+class _HomePageState extends State<HomePage> {
+  late final LogoutController _logoutController;
+  late final Worker _logoutSuccessWorker;
+  late final Worker _logoutErrorWorker;
+
   @override
   void initState() {
     super.initState();
-    ref.listenManual(logoutProvider, (previous, next) {
-      switch (next) {
-        case AsyncData(:final value) when value == true:
-          context.pushReplacementNamed(Routes.login);
-        case AsyncError(:final error):
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(error.toString())));
-        default:
-      }
-    });
+    _logoutController = Get.find<LogoutController>();
+    _logoutSuccessWorker = ever(_logoutController.success, _onLogoutSuccess);
+    _logoutErrorWorker = ever(_logoutController.error, _onLogoutError);
+  }
+
+  void _onLogoutSuccess(bool? success) {
+    if (success == true) {
+      context.pushReplacementNamed(Routes.login);
+    }
+  }
+
+  void _onLogoutError(Object? error) {
+    if (error != null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error.toString())),
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _logoutSuccessWorker.dispose();
+    _logoutErrorWorker.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(logoutProvider);
-
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.all(context.padding.p16),
@@ -45,13 +60,13 @@ class _HomePageState extends ConsumerState<HomePage> {
           children: [
             Text(context.locale.home),
             Gap(context.spacing.s16),
-            FilledButton(
-              onPressed: () {
-                ref.read(logoutProvider.notifier).call();
-              },
-              child: state.isLoading
-                  ? const LoadingIndicator()
-                  : Text(context.locale.logout),
+            Obx(
+              () => FilledButton(
+                onPressed: _logoutController.logout,
+                child: _logoutController.isLoading.value
+                    ? const LoadingIndicator()
+                    : Text(context.locale.logout),
+              ),
             ),
           ],
         ),

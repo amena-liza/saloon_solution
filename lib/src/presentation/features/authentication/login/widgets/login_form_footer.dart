@@ -1,6 +1,6 @@
 part of '../view/login_page.dart';
 
-class _FormFooter extends ConsumerWidget {
+class _FormFooter extends StatelessWidget {
   const _FormFooter({required this.shouldRemember});
 
   final ValueNotifier<bool> shouldRemember;
@@ -14,7 +14,7 @@ class _FormFooter extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return DefaultTextStyle(
       style: TextStyle(
         fontSize: 14,

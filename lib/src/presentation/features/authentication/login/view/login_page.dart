@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gap/gap.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../core/extensions/app_localization.dart';
@@ -10,44 +10,53 @@ import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme.dart';
 import '../../../../core/widgets/link_text.dart';
 import '../../../../core/widgets/loading_indicator.dart';
-import '../../../../features/authentication/login/riverpod/login_provider.dart';
+import '../controllers/login_controller.dart';
 import '../widgets/language_switcher.dart';
 
 part '../widgets/login_form.dart';
 part '../widgets/login_form_footer.dart';
 
-class LoginPage extends ConsumerStatefulWidget {
+class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
   @override
-  ConsumerState<LoginPage> createState() => _LoginPageState();
+  State<LoginPage> createState() => _LoginPageState();
 }
 
-class _LoginPageState extends ConsumerState<LoginPage> {
+class _LoginPageState extends State<LoginPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final shouldRemember = ValueNotifier<bool>(false);
+  late final LoginController _loginController;
+  late final Worker _loginWorker;
 
   @override
   void initState() {
     super.initState();
+    _loginController = Get.find<LoginController>();
+    _loginWorker = ever(_loginController.status, _onLoginStatusChanged);
+  }
 
-    ref.listenManual(loginProvider, (previous, next) {
-      switch (next) {
-        case AsyncData(:final value) when value != null:
-          context.pushReplacementNamed(Routes.home);
-        case AsyncError(:final error):
-          ScaffoldMessenger.of(
-            context,
-          ).showSnackBar(SnackBar(content: Text(error.toString())));
-        default:
-      }
-    });
+  void _onLoginStatusChanged(LoginStatus status) {
+    switch (status) {
+      case LoginStatus.success:
+        context.pushReplacementNamed(Routes.home);
+      case LoginStatus.error:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(_loginController.errorMessage.value.toString()),
+          ),
+        );
+      case LoginStatus.idle:
+      case LoginStatus.loading:
+        break;
+    }
   }
 
   @override
   void dispose() {
+    _loginWorker.dispose();
     emailController.dispose();
     passwordController.dispose();
     super.dispose();
@@ -55,20 +64,16 @@ class _LoginPageState extends ConsumerState<LoginPage> {
 
   void _onLogin() {
     if (_formKey.currentState!.validate()) {
-      ref
-          .read(loginProvider.notifier)
-          .login(
-            email: emailController.text,
-            password: passwordController.text,
-            shouldRemember: shouldRemember.value,
-          );
+      _loginController.login(
+        email: emailController.text,
+        password: passwordController.text,
+        shouldRemember: shouldRemember.value,
+      );
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final state = ref.watch(loginProvider);
-
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
@@ -93,11 +98,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
               ),
               Gap(context.spacing.s32),
-              FilledButton(
-                onPressed: _onLogin,
-                child: state.isLoading
-                    ? const LoadingIndicator()
-                    : Text(context.locale.login),
+              Obx(
+                () => FilledButton(
+                  onPressed: _onLogin,
+                  child: _loginController.status.value == LoginStatus.loading
+                      ? const LoadingIndicator()
+                      : Text(context.locale.login),
+                ),
               ),
               LinkText(
                 text: context.locale.dontHaveAccount,
