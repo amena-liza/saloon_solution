@@ -148,3 +148,6 @@ app.*.symbols
 
 # Localization Generated Files
 /lib/src/core/gen/
+
+
+/design/reference

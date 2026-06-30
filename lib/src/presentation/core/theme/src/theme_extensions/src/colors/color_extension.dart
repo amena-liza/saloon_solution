@@ -7,6 +7,9 @@ class ColorExtension {
     required this.onPrimary,
     required this.primary,
     required this.scaffoldBackground,
+    required this.headingAccent,
+    required this.placeholder,
+    required this.inputBackground,
     required this.success,
     required this.error,
     required this.warning,
@@ -18,6 +21,7 @@ class ColorExtension {
     required this.bottomNavBar,
     required this.pageView,
     required this.text,
+    required this.languageToggle,
   });
 
   final Color border;
@@ -25,6 +29,9 @@ class ColorExtension {
   final Color onPrimary;
   final Color primary;
   final Color scaffoldBackground;
+  final Color headingAccent;
+  final Color placeholder;
+  final Color inputBackground;
   final Color success;
   final Color error;
   final Color warning;
@@ -37,16 +44,20 @@ class ColorExtension {
   final BottomNavBarColors bottomNavBar;
   final PageViewColors pageView;
   final TextColors text;
+  final LanguageToggleColors languageToggle;
 }
 
 class LightColorExtension extends ThemeExtension<LightColorExtension>
     implements ColorExtension {
   const LightColorExtension({
-    this.border = _Primitive.neutral20,
+    this.border = _Primitive.neutral30,
     this.icon = _Primitive.neutral40,
-    this.onPrimary = _Primitive.neutral0,
+    this.onPrimary = _Primitive.onPrimaryText,
     this.primary = _Primitive.brand,
-    this.scaffoldBackground = _Primitive.neutral0,
+    this.scaffoldBackground = _Primitive.scaffoldWarm,
+    this.headingAccent = _Primitive.brandAccent,
+    this.placeholder = _Primitive.placeholder,
+    this.inputBackground = _Primitive.neutral0,
     this.success = _Primitive.success,
     this.error = _Primitive.error,
     this.warning = _Primitive.warning,
@@ -58,6 +69,7 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
     this.bottomNavBar = const _LightBottomNavBarColors(),
     this.pageView = const _LightPageViewColors(),
     this.text = const _LightTextColors(),
+    this.languageToggle = const _LightLanguageToggleColors(),
   });
 
   @override
@@ -76,6 +88,15 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
   final Color scaffoldBackground;
 
   @override
+  final Color headingAccent;
+
+  @override
+  final Color placeholder;
+
+  @override
+  final Color inputBackground;
+
+  @override
   final AppBarColors appBar;
 
   @override
@@ -86,6 +107,9 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
 
   @override
   final TextColors text;
+
+  @override
+  final LanguageToggleColors languageToggle;
 
   @override
   final Color success;
@@ -115,6 +139,9 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
     Color? onPrimary,
     Color? primary,
     Color? scaffoldBackground,
+    Color? headingAccent,
+    Color? placeholder,
+    Color? inputBackground,
     Color? success,
     Color? error,
     Color? warning,
@@ -133,6 +160,9 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
       onPrimary: onPrimary ?? this.onPrimary,
       primary: primary ?? this.primary,
       scaffoldBackground: scaffoldBackground ?? this.scaffoldBackground,
+      headingAccent: headingAccent ?? this.headingAccent,
+      placeholder: placeholder ?? this.placeholder,
+      inputBackground: inputBackground ?? this.inputBackground,
       success: success ?? this.success,
       error: error ?? this.error,
       warning: warning ?? this.warning,
@@ -166,6 +196,13 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
         other.scaffoldBackground,
         t,
       )!,
+      headingAccent: Color.lerp(headingAccent, other.headingAccent, t)!,
+      placeholder: Color.lerp(placeholder, other.placeholder, t)!,
+      inputBackground: Color.lerp(
+        inputBackground,
+        other.inputBackground,
+        t,
+      )!,
       success: Color.lerp(success, other.success, t)!,
       error: Color.lerp(error, other.error, t)!,
       warning: Color.lerp(warning, other.warning, t)!,
@@ -188,9 +225,13 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
   const DarkColorExtension({
     this.border = _Primitive.neutral30,
     this.icon = _Primitive.neutral0,
-    this.onPrimary = _Primitive.neutral90,
+    this.onPrimary = _Primitive.onPrimaryText,
     this.primary = _Primitive.brand,
-    this.scaffoldBackground = _Primitive.neutral60,
+    this.scaffoldBackground = _Primitive.darkScaffold,
+  // TODO: confirm dark value
+    this.headingAccent = _Primitive.darkHeadingAccent,
+    this.placeholder = _Primitive.darkPlaceholder,
+    this.inputBackground = _Primitive.darkInputBackground,
     this.success = _Primitive.success,
     this.error = _Primitive.error,
     this.warning = _Primitive.warning,
@@ -202,6 +243,7 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
     this.bottomNavBar = const _DarkBottomNavBarColors(),
     this.pageView = const _DarkPageViewColors(),
     this.text = const _DarkTextColors(),
+    this.languageToggle = const _DarkLanguageToggleColors(),
   });
 
   @override
@@ -220,6 +262,15 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
   final Color scaffoldBackground;
 
   @override
+  final Color headingAccent;
+
+  @override
+  final Color placeholder;
+
+  @override
+  final Color inputBackground;
+
+  @override
   final AppBarColors appBar;
 
   @override
@@ -230,6 +281,9 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
 
   @override
   final TextColors text;
+
+  @override
+  final LanguageToggleColors languageToggle;
 
   @override
   final Color success;
@@ -259,6 +313,9 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
     Color? onPrimary,
     Color? primary,
     Color? scaffoldBackground,
+    Color? headingAccent,
+    Color? placeholder,
+    Color? inputBackground,
     Color? success,
     Color? error,
     Color? warning,
@@ -277,6 +334,9 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
       onPrimary: onPrimary ?? this.onPrimary,
       primary: primary ?? this.primary,
       scaffoldBackground: scaffoldBackground ?? this.scaffoldBackground,
+      headingAccent: headingAccent ?? this.headingAccent,
+      placeholder: placeholder ?? this.placeholder,
+      inputBackground: inputBackground ?? this.inputBackground,
       success: success ?? this.success,
       error: error ?? this.error,
       warning: warning ?? this.warning,
@@ -308,6 +368,13 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
       scaffoldBackground: Color.lerp(
         scaffoldBackground,
         other.scaffoldBackground,
+        t,
+      )!,
+      headingAccent: Color.lerp(headingAccent, other.headingAccent, t)!,
+      placeholder: Color.lerp(placeholder, other.placeholder, t)!,
+      inputBackground: Color.lerp(
+        inputBackground,
+        other.inputBackground,
         t,
       )!,
       success: Color.lerp(success, other.success, t)!,

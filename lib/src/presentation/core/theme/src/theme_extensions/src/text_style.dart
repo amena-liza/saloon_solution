@@ -30,6 +30,33 @@ class TextStyleExtension extends ThemeExtension<TextStyleExtension> {
     );
   }
 
+  TextStyle get loginWelcome {
+    return const TextStyle(
+      height: 1.2,
+      fontSize: 32,
+      letterSpacing: 0,
+      fontWeight: .w700,
+    );
+  }
+
+  TextStyle get loginLabel {
+    return const TextStyle(
+      height: 1.4,
+      fontSize: 16,
+      letterSpacing: 0,
+      fontWeight: .w500,
+    );
+  }
+
+  TextStyle get loginButton {
+    return const TextStyle(
+      height: 1.2,
+      fontSize: 18,
+      letterSpacing: 0,
+      fontWeight: .w600,
+    );
+  }
+
   TextStyle get bodyLarge {
     return const TextStyle(
       height: 1.50,

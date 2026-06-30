@@ -14,7 +14,6 @@ import '../../features/home/view/home_page.dart';
 import '../../features/onboarding/view/onboarding_page.dart';
 import '../../features/profile/view/profile_page.dart';
 import '../../features/splash/view/splash_page.dart';
-import '../widgets/app_startup/startup_widget.dart';
 import '../widgets/navigation_shell.dart';
 import 'router_state/router_state_controller.dart';
 import 'routes.dart';
@@ -32,29 +31,20 @@ GoRouter createAppRouter() {
     navigatorKey: rootNavigatorKey,
     debugLogDiagnostics: true,
     refreshListenable: routerState.listenable,
-    initialLocation: Routes.initial,
+    initialLocation: Routes.splash,
     redirect: (context, state) {
       Log.info('Redirecting to ${state.uri}');
-      if ([
-        Routes.initial,
-        Routes.onboarding,
-        Routes.splash,
-      ].contains(state.uri.path)) {
+      if ([Routes.splash].contains(state.uri.path)) {
         return routerState.listenable.value;
       }
       return null;
     },
     routes: [
       GoRoute(
-        path: Routes.initial,
-        name: Routes.initial,
+        path: Routes.splash,
+        name: Routes.splash,
         pageBuilder: (context, state) {
-          return const NoTransitionPage(
-            child: AppStartupWidget(
-              loading: SplashPage(),
-              loaded: SplashPage(),
-            ),
-          );
+          return const NoTransitionPage(child: SplashPage());
         },
       ),
       ..._onboardingRoutes(),

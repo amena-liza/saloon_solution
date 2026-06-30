@@ -24,6 +24,7 @@ import '../../presentation/core/application_state/logout_controller/logout_contr
 import '../../presentation/core/application_state/startup_controller/app_startup_controller.dart';
 import '../../presentation/core/router/router_state/router_state_controller.dart';
 import '../../presentation/features/authentication/login/controllers/login_controller.dart';
+import '../../presentation/features/splash/controllers/splash_controller.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'Root');
 
@@ -80,7 +81,6 @@ abstract final class DependencyInjection {
   static void registerRepositories() {
     Get.put<AuthenticationRepository>(
       AuthenticationRepositoryImpl(
-        remote: Get.find<RestClient>(),
         local: Get.find<CacheService>(),
       ),
       permanent: true,
@@ -131,6 +131,7 @@ abstract final class DependencyInjection {
     Get.put(LocalizationController(), permanent: true);
     Get.put(AppStartupController(), permanent: true);
     Get.put(RouterStateController(), permanent: true);
+    Get.put(SplashController(), permanent: true);
     Get.lazyPut(LoginController.new);
     Get.lazyPut(LogoutController.new);
   }

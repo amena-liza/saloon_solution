@@ -8,13 +8,12 @@ import '../../../../../core/extensions/validation.dart';
 import '../../../../../core/utiliity/validation/validation.dart';
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/theme.dart';
-import '../../../../core/widgets/link_text.dart';
 import '../../../../core/widgets/loading_indicator.dart';
 import '../controllers/login_controller.dart';
+import '../widgets/akboria_logo.dart';
 import '../widgets/language_switcher.dart';
 
 part '../widgets/login_form.dart';
-part '../widgets/login_form_footer.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -25,17 +24,27 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageState extends State<LoginPage> {
   final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
-  final emailController = TextEditingController();
+  final srIdController = TextEditingController();
   final passwordController = TextEditingController();
-  final shouldRemember = ValueNotifier<bool>(false);
   late final LoginController _loginController;
   late final Worker _loginWorker;
+  bool _canSubmit = false;
 
   @override
   void initState() {
     super.initState();
     _loginController = Get.find<LoginController>();
     _loginWorker = ever(_loginController.status, _onLoginStatusChanged);
+    srIdController.addListener(_updateCanSubmit);
+    passwordController.addListener(_updateCanSubmit);
+  }
+
+  void _updateCanSubmit() {
+    final canSubmit = srIdController.text.trim().isNotEmpty &&
+        passwordController.text.trim().isNotEmpty;
+    if (canSubmit != _canSubmit) {
+      setState(() => _canSubmit = canSubmit);
+    }
   }
 
   void _onLoginStatusChanged(LoginStatus status) {
@@ -57,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
   @override
   void dispose() {
     _loginWorker.dispose();
-    emailController.dispose();
+    srIdController.dispose();
     passwordController.dispose();
     super.dispose();
   }
@@ -65,56 +74,75 @@ class _LoginPageState extends State<LoginPage> {
   void _onLogin() {
     if (_formKey.currentState!.validate()) {
       _loginController.login(
-        email: emailController.text,
+        srId: srIdController.text.trim(),
         password: passwordController.text,
-        shouldRemember: shouldRemember.value,
       );
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
+
     return Scaffold(
+      resizeToAvoidBottomInset: true,
+      backgroundColor: context.color.scaffoldBackground,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: context.padding.p16),
-          child: Column(
-            children: [
-              Align(
-                alignment: Directionality.of(context) == TextDirection.ltr
-                    ? Alignment.topRight
-                    : Alignment.topLeft,
-                child: const LanguageSwitcherWidget(),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            return SingleChildScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              padding: EdgeInsets.fromLTRB(
+                context.padding.p24,
+                context.spacing.s24,
+                context.padding.p24,
+                bottomInset + context.spacing.s24,
               ),
-              Gap(context.spacing.s16),
-              const FlutterLogo(size: 200),
-              Gap(context.spacing.s80),
-              Form(
-                key: _formKey,
-                child: _LoginForm(
-                  emailController: emailController,
-                  passwordController: passwordController,
-                  shouldRemember: shouldRemember,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - context.spacing.s48,
+                ),
+                child: Column(
+                  children: [
+                    const AkboriaLogoWidget(width: 178),
+                    Gap(context.spacing.s40),
+                    Text(
+                      context.locale.welcome,
+                      style: context.textStyle.loginWelcome.copyWith(
+                        color: context.color.headingAccent,
+                      ),
+                    ),
+                    Gap(context.spacing.s48),
+                    Form(
+                      key: _formKey,
+                      child: _LoginForm(
+                        srIdController: srIdController,
+                        passwordController: passwordController,
+                        onFieldChanged: _updateCanSubmit,
+                        onSubmit: _onLogin,
+                      ),
+                    ),
+                    Gap(context.spacing.s32),
+                    Obx(
+                      () => FilledButton(
+                        onPressed: _canSubmit &&
+                                _loginController.status.value !=
+                                    LoginStatus.loading
+                            ? _onLogin
+                            : null,
+                        child: _loginController.status.value ==
+                                LoginStatus.loading
+                            ? const LoadingIndicator()
+                            : Text(context.locale.loginAction),
+                      ),
+                    ),
+                    Gap(context.spacing.s24),
+                    const LanguageSwitcherWidget(),
+                  ],
                 ),
               ),
-              Gap(context.spacing.s32),
-              Obx(
-                () => FilledButton(
-                  onPressed: _onLogin,
-                  child: _loginController.status.value == LoginStatus.loading
-                      ? const LoadingIndicator()
-                      : Text(context.locale.login),
-                ),
-              ),
-              LinkText(
-                text: context.locale.dontHaveAccount,
-                linkText: context.locale.signUp,
-                onTap: () {
-                  context.pushNamed(Routes.registration);
-                },
-              ),
-            ],
-          ),
+            );
+          },
         ),
       ),
     );

@@ -3,15 +3,15 @@ import '../../core/base/result.dart';
 import '../../domain/entities/login_entity.dart';
 import '../../domain/entities/sign_up_entity.dart';
 import '../../domain/repositories/authentication_repository.dart';
-import '../models/login_model.dart';
 import '../services/cache/cache_service.dart';
-import '../services/network/rest_client.dart';
 
 final class AuthenticationRepositoryImpl extends AuthenticationRepository {
-  AuthenticationRepositoryImpl({required this.remote, required this.local});
+  AuthenticationRepositoryImpl({required this.local});
 
-  final RestClient remote;
   final CacheService local;
+
+  static const _mockSrId = 'sr001';
+  static const _mockPassword = 'password';
 
   @override
   Future<SignUpResponseEntity> register(SignUpRequestEntity data) async {
@@ -23,19 +23,38 @@ final class AuthenticationRepositoryImpl extends AuthenticationRepository {
   Future<Result<LoginResponseEntity, Failure>> login(
     LoginRequestEntity data,
   ) async {
-    return asyncGuard(() async {
-      final model = LoginRequestModel.fromEntity(data);
-      final response = await remote.login(model.toJson());
+    // Mock auth — no network calls until the sync architecture is wired.
+    await Future<void>.delayed(const Duration(milliseconds: 600));
 
-      // Save the session if the user has selected the "Remember Me" option
-      if (data.shouldRemeber ?? false) await _saveSession();
+    final srId = data.username.trim();
+    final password = data.password;
 
-      return LoginResponseModel.fromJson(response.data);
-    });
-  }
+    if (srId.isEmpty || password.isEmpty) {
+      return const Error(
+        Failure(
+          type: FailureType.validation,
+          message: 'SR ID and password are required',
+        ),
+      );
+    }
 
-  Future<void> _saveSession() async {
-    await local.save(CacheKey.isLoggedIn, true);
+    if (srId == _mockSrId && password == _mockPassword) {
+      await local.save(CacheKey.isLoggedIn, true);
+      if (data.shouldRemeber ?? false) {
+        await local.save(CacheKey.rememberMe, true);
+      }
+
+      return Success(
+        data: LoginResponseEntity(accessToken: 'mock_access_token'),
+      );
+    }
+
+    return const Error(
+      Failure(
+        type: FailureType.unauthorized,
+        message: 'Invalid SR ID or password',
+      ),
+    );
   }
 
   /// Manages the "Remember Me" functionality.

@@ -7,23 +7,28 @@ class _FilledButtonLightThemeData with ThemeExtensions {
   FilledButtonThemeData call() {
     return FilledButtonThemeData(
       style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return lightColor.disabled;
+          }
+          return lightColor.primary;
+        }),
+        foregroundColor: WidgetStateProperty.all(lightColor.onPrimary),
         shape: WidgetStateProperty.all(
-          StadiumBorder(
-            side: BorderSide(
-              color: lightColor.primary,
-              width: dimensions.spacing.s2,
-            ),
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(dimensions.radius.r12),
           ),
         ),
         padding: WidgetStateProperty.all(
-          EdgeInsets.symmetric(horizontal: dimensions.spacing.s24),
+          EdgeInsets.symmetric(
+            horizontal: dimensions.spacing.s24,
+            vertical: dimensions.spacing.s16,
+          ),
         ),
         minimumSize: WidgetStateProperty.all(
-          Size(double.infinity, dimensions.spacing.s48),
+          Size(double.infinity, dimensions.spacing.s56),
         ),
-        textStyle: WidgetStateProperty.all(
-          const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        textStyle: WidgetStateProperty.all(textStyle.loginButton),
       ),
     );
   }
@@ -34,23 +39,28 @@ class _FilledButtonDarkThemeData with ThemeExtensions {
   FilledButtonThemeData call() {
     return FilledButtonThemeData(
       style: ButtonStyle(
+        backgroundColor: WidgetStateProperty.resolveWith((states) {
+          if (states.contains(WidgetState.disabled)) {
+            return darkColor.disabled;
+          }
+          return darkColor.primary;
+        }),
+        foregroundColor: WidgetStateProperty.all(darkColor.onPrimary),
         shape: WidgetStateProperty.all(
-          StadiumBorder(
-            side: BorderSide(
-              color: darkColor.primary,
-              width: dimensions.spacing.s2,
-            ),
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(dimensions.radius.r12),
           ),
         ),
         padding: WidgetStateProperty.all(
-          EdgeInsets.symmetric(horizontal: dimensions.spacing.s24),
+          EdgeInsets.symmetric(
+            horizontal: dimensions.spacing.s24,
+            vertical: dimensions.spacing.s16,
+          ),
         ),
         minimumSize: WidgetStateProperty.all(
-          Size(double.infinity, dimensions.spacing.s48),
+          Size(double.infinity, dimensions.spacing.s56),
         ),
-        textStyle: WidgetStateProperty.all(
-          const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-        ),
+        textStyle: WidgetStateProperty.all(textStyle.loginButton),
       ),
     );
   }
@@ -65,7 +75,8 @@ class _ElevatedButtonLightThemeData with ThemeExtensions {
       style: ButtonStyle(
         elevation: WidgetStateProperty.all(0),
         shape: WidgetStateProperty.all(
-          StadiumBorder(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(dimensions.radius.r12),
             side: BorderSide(
               color: lightColor.primary,
               width: dimensions.spacing.s2,
@@ -93,7 +104,8 @@ class _ElevatedButtonDarkThemeData with ThemeExtensions {
       style: ButtonStyle(
         elevation: WidgetStateProperty.all(0),
         shape: WidgetStateProperty.all(
-          StadiumBorder(
+          RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(dimensions.radius.r12),
             side: BorderSide(
               color: darkColor.primary,
               width: dimensions.spacing.s2,

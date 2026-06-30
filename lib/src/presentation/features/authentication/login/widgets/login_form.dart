@@ -2,14 +2,16 @@ part of '../view/login_page.dart';
 
 class _LoginForm extends StatefulWidget {
   const _LoginForm({
-    required this.emailController,
+    required this.srIdController,
     required this.passwordController,
-    required this.shouldRemember,
+    required this.onFieldChanged,
+    required this.onSubmit,
   });
 
-  final TextEditingController emailController;
+  final TextEditingController srIdController;
   final TextEditingController passwordController;
-  final ValueNotifier<bool> shouldRemember;
+  final VoidCallback onFieldChanged;
+  final VoidCallback onSubmit;
 
   @override
   State<_LoginForm> createState() => _LoginFormState();
@@ -25,33 +27,52 @@ class _LoginFormState extends State<_LoginForm> {
   @override
   Widget build(BuildContext context) {
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextFormField(
-          controller: widget.emailController,
-          decoration: InputDecoration(hintText: context.locale.email),
-          validator: context.validator.apply([RequiredValidation()]),
+        Text(
+          context.locale.srId,
+          style: context.textStyle.loginLabel.copyWith(
+            color: context.color.text.primary,
+          ),
         ),
-        Gap(context.spacing.s16),
+        Gap(context.spacing.s8),
+        TextFormField(
+          controller: widget.srIdController,
+          textInputAction: TextInputAction.next,
+          decoration: InputDecoration(
+            hintText: context.locale.srIdPlaceholder,
+          ),
+          validator: context.validator.apply([RequiredValidation()]),
+          onChanged: (_) => widget.onFieldChanged(),
+        ),
+        Gap(context.spacing.s24),
+        Text(
+          context.locale.password,
+          style: context.textStyle.loginLabel.copyWith(
+            color: context.color.text.primary,
+          ),
+        ),
+        Gap(context.spacing.s8),
         TextFormField(
           controller: widget.passwordController,
           obscureText: !_isPasswordVisible,
+          textInputAction: TextInputAction.done,
+          onFieldSubmitted: (_) => widget.onSubmit(),
           decoration: InputDecoration(
             hintText: context.locale.password,
-            suffixIcon: GestureDetector(
-              onTap: _togglePasswordVisibility,
-              child: Icon(
+            suffixIcon: IconButton(
+              onPressed: _togglePasswordVisibility,
+              icon: Icon(
                 _isPasswordVisible
                     ? Icons.visibility_outlined
                     : Icons.visibility_off_outlined,
+                color: context.color.icon,
               ),
             ),
           ),
-          validator: context.validator.apply([
-            RequiredValidation(),
-            PasswordValidation(minLength: 6),
-          ]),
+          validator: context.validator.apply([RequiredValidation()]),
+          onChanged: (_) => widget.onFieldChanged(),
         ),
-        _FormFooter(shouldRemember: widget.shouldRemember),
       ],
     );
   }

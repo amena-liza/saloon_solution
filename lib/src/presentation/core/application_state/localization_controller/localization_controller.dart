@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import '../../../../domain/use_cases/locale_use_case.dart';
 
 class LocalizationController extends GetxController {
-  final _locale = const Locale('en').obs;
+  final _locale = const Locale('bn').obs;
 
   Locale get locale => _locale.value;
 

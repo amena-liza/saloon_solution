@@ -11,7 +11,7 @@ class LoginController extends GetxController {
   Result? result;
 
   Future<void> login({
-    required String email,
+    required String srId,
     required String password,
     bool? shouldRemember,
   }) async {
@@ -22,7 +22,7 @@ class LoginController extends GetxController {
     result = null;
 
     final loginResult = await Get.find<LoginUseCase>().call(
-      email: email,
+      email: srId,
       password: password,
       shouldRemember: shouldRemember,
     );
