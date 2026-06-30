@@ -30,118 +30,114 @@ class ShopListCard extends StatelessWidget {
         onTap: onCardTap ?? onViewTap,
         borderRadius: BorderRadius.circular(context.radius.r12),
         child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: shopColors.cardBackground,
-        borderRadius: BorderRadius.circular(context.radius.r12),
-        boxShadow: [
-          BoxShadow(
-            color: shopColors.cardShadow,
-            blurRadius: context.spacing.s8,
-            offset: Offset(0, context.spacing.s2),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(context.radius.r12),
-        child: IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Container(width: 4, color: shopColors.cardAccent),
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.all(context.spacing.s12),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _ShopIcon(),
-                      Gap(context.spacing.s12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              shop.name,
-                              style: context.textStyle.bodyMedium.copyWith(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 15,
-                              ),
-                            ),
-                            Gap(context.spacing.s4),
-                            Row(
-                              children: [
-                                Icon(
-                                  Icons.location_on_outlined,
-                                  size: 14,
-                                  color: context.color.text.secondary,
-                                ),
-                                Gap(context.spacing.s4),
-                                Expanded(
-                                  child: Text(
-                                    '${shop.area}, ${shop.subArea}',
-                                    style: context.textStyle.bodyMedium
-                                        .copyWith(
-                                      color: context.color.text.secondary,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Gap(context.spacing.s4),
-                            Row(
-                              children: [
-                                Container(
-                                  width: 8,
-                                  height: 8,
-                                  decoration: BoxDecoration(
-                                    color: shopTagDotColor(
-                                      context,
-                                      shop.tag,
-                                    ),
-                                    shape: BoxShape.circle,
-                                  ),
-                                ),
-                                Gap(context.spacing.s6),
-                                Text(
-                                  locale.shopTagLabel(shop.tag),
-                                  style: context.textStyle.bodyMedium
-                                      .copyWith(fontSize: 13),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      Gap(context.spacing.s8),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          _VisitStatusPill(
-                            label: locale.shopVisitStatusLabel(
-                              shop.visitStatus,
-                            ),
-                            color: shopVisitStatusColor(
-                              context,
-                              shop.visitStatus,
-                            ),
-                          ),
-                          Gap(context.spacing.s8),
-                          _ViewButton(
-                            onTap: () {
-                              onViewTap();
-                            },
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
+          decoration: BoxDecoration(
+            color: shopColors.cardBackground,
+            borderRadius: BorderRadius.circular(context.radius.r12),
+            boxShadow: [
+              BoxShadow(
+                color: shopColors.cardShadow,
+                blurRadius: context.spacing.s8,
+                offset: Offset(0, context.spacing.s2),
               ),
             ],
           ),
-        ),
-      ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(context.radius.r12),
+            child: IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Container(width: 4, color: shopColors.cardAccent),
+                  Expanded(
+                    child: Padding(
+                      padding: EdgeInsets.all(context.spacing.s12),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _ShopIcon(),
+                          Gap(context.spacing.s12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  shop.name,
+                                  style: context.textStyle.bodyMedium.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 15,
+                                  ),
+                                ),
+                                Gap(context.spacing.s4),
+                                Row(
+                                  children: [
+                                    Icon(
+                                      Icons.location_on_outlined,
+                                      size: 14,
+                                      color: context.color.text.secondary,
+                                    ),
+                                    Gap(context.spacing.s4),
+                                    Expanded(
+                                      child: Text(
+                                        '${shop.area}, ${shop.subArea}',
+                                        style: context.textStyle.bodyMedium
+                                            .copyWith(
+                                          color: context.color.text.secondary,
+                                          fontSize: 13,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                Gap(context.spacing.s4),
+                                Row(
+                                  children: [
+                                    Container(
+                                      width: 8,
+                                      height: 8,
+                                      decoration: BoxDecoration(
+                                        color: shopTagDotColor(
+                                          context,
+                                          shop.tag,
+                                        ),
+                                        shape: BoxShape.circle,
+                                      ),
+                                    ),
+                                    Gap(context.spacing.s6),
+                                    Text(
+                                      locale.shopTagLabel(shop.tag),
+                                      style: context.textStyle.bodyMedium
+                                          .copyWith(fontSize: 13),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Gap(context.spacing.s8),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              _VisitStatusPill(
+                                label: locale.shopVisitStatusLabel(
+                                  shop.visitStatus,
+                                ),
+                                color: shopVisitStatusColor(
+                                  context,
+                                  shop.visitStatus,
+                                ),
+                              ),
+                              Gap(context.spacing.s8),
+                              _ViewButton(onTap: onViewTap),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ),
       ),
     );
