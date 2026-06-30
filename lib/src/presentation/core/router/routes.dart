@@ -11,5 +11,14 @@ class Routes {
   static const String registration = 'registration';
 
   static const String home = '/home';
+  static const String shops = '/shops';
+  static const String addShop = '/shops/add';
+  static const String cash = '/cash';
+  static const String report = '/report';
   static const String profile = '/profile';
+  static const String shopDetail = '/shop/:shopId';
+  static const String orderEntry = '/shop/:shopId/order';
+  static const String checkIn = '/shop/:shopId/check-in';
+  static const String cashCollection = '/cash-collection';
+  static const String damageEntry = '/damage-entry';
 }

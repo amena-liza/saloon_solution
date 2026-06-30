@@ -5,16 +5,24 @@ import 'package:get/get.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../data/repositories/attendance_repository_impl.dart';
 import '../../data/repositories/authentication_repository_impl.dart';
 import '../../data/repositories/locale_repository_impl.dart';
+import '../../data/repositories/order_repository_impl.dart';
+import '../../data/repositories/product_repository_impl.dart';
 import '../../data/repositories/router_repository_impl.dart';
+import '../../data/repositories/shop_repository_impl.dart';
 import '../../data/services/cache/cache_service.dart';
 import '../../data/services/network/endpoints.dart';
 import '../../data/services/network/interceptor/token_manager.dart';
 import '../../data/services/network/rest_client.dart';
+import '../../domain/repositories/attendance_repository.dart';
 import '../../domain/repositories/authentication_repository.dart';
 import '../../domain/repositories/locale_repository.dart';
+import '../../domain/repositories/order_repository.dart';
+import '../../domain/repositories/product_repository.dart';
 import '../../domain/repositories/router_repository.dart';
+import '../../domain/repositories/shop_repository.dart';
 import '../../domain/use_cases/authentication_use_case.dart';
 import '../../domain/use_cases/locale_use_case.dart';
 import '../../domain/use_cases/reset_repository_use_case.dart';
@@ -24,6 +32,8 @@ import '../../presentation/core/application_state/logout_controller/logout_contr
 import '../../presentation/core/application_state/startup_controller/app_startup_controller.dart';
 import '../../presentation/core/router/router_state/router_state_controller.dart';
 import '../../presentation/features/authentication/login/controllers/login_controller.dart';
+import '../../presentation/features/shops/controllers/add_shop_controller.dart';
+import '../../presentation/features/shops/controllers/shop_list_controller.dart';
 import '../../presentation/features/splash/controllers/splash_controller.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'Root');
@@ -93,6 +103,22 @@ abstract final class DependencyInjection {
       LocaleRepositoryImpl(Get.find<CacheService>()),
       permanent: true,
     );
+    Get.put<ShopRepository>(
+      ShopRepositoryImpl(),
+      permanent: true,
+    );
+    Get.put<AttendanceRepository>(
+      AttendanceRepositoryImpl(),
+      permanent: true,
+    );
+    Get.put<ProductRepository>(
+      const ProductRepositoryImpl(),
+      permanent: true,
+    );
+    Get.put<OrderRepository>(
+      OrderRepositoryImpl(),
+      permanent: true,
+    );
   }
 
   static void _registerUseCases() {
@@ -134,5 +160,11 @@ abstract final class DependencyInjection {
     Get.put(SplashController(), permanent: true);
     Get.lazyPut(LoginController.new);
     Get.lazyPut(LogoutController.new);
+    Get.lazyPut(
+      () => ShopListController(shopRepository: Get.find<ShopRepository>()),
+    );
+    Get.lazyPut(
+      () => AddShopController(shopRepository: Get.find<ShopRepository>()),
+    );
   }
 }

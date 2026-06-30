@@ -63,6 +63,7 @@ class _Spacing {
   final double s8 = Dimensions._v8;
   final double s12 = Dimensions._v12;
   final double s16 = Dimensions._v16;
+  final double s20 = Dimensions._v20;
   final double s24 = Dimensions._v24;
   final double s30 = Dimensions._v30;
   final double s32 = Dimensions._v32;
