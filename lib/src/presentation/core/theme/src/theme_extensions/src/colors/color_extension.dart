@@ -23,6 +23,7 @@ class ColorExtension {
     required this.text,
     required this.languageToggle,
     required this.shop,
+    required this.home,
   });
 
   final Color border;
@@ -47,6 +48,7 @@ class ColorExtension {
   final TextColors text;
   final LanguageToggleColors languageToggle;
   final ShopColors shop;
+  final HomeColors home;
 }
 
 class LightColorExtension extends ThemeExtension<LightColorExtension>
@@ -73,6 +75,7 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
     this.text = const _LightTextColors(),
     this.languageToggle = const _LightLanguageToggleColors(),
     this.shop = const _LightShopColors(),
+    this.home = const _LightHomeColors(),
   });
 
   @override
@@ -116,6 +119,9 @@ class LightColorExtension extends ThemeExtension<LightColorExtension>
 
   @override
   final ShopColors shop;
+
+  @override
+  final HomeColors home;
 
   @override
   final Color success;
@@ -251,6 +257,7 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
     this.text = const _DarkTextColors(),
     this.languageToggle = const _DarkLanguageToggleColors(),
     this.shop = const _DarkShopColors(),
+    this.home = const _DarkHomeColors(),
   });
 
   @override
@@ -294,6 +301,9 @@ class DarkColorExtension extends ThemeExtension<DarkColorExtension>
 
   @override
   final ShopColors shop;
+
+  @override
+  final HomeColors home;
 
   @override
   final Color success;

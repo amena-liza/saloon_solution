@@ -1,18 +1,22 @@
 import 'package:get/get.dart';
 
 import '../../../../domain/entities/shop_entity.dart';
+import '../../../../domain/repositories/order_repository.dart';
 import '../../../../domain/repositories/product_repository.dart';
 
 class OrderEntryController extends GetxController {
   OrderEntryController({
     required ProductRepository productRepository,
+    required OrderRepository orderRepository,
     required this.shopId,
     required this.shopName,
     required this.shopArea,
     required this.shopSubArea,
-  }) : _productRepository = productRepository;
+  })  : _productRepository = productRepository,
+        _orderRepository = orderRepository;
 
   final ProductRepository _productRepository;
+  final OrderRepository _orderRepository;
   final String shopId;
   final String shopName;
   final String shopArea;
@@ -24,8 +28,12 @@ class OrderEntryController extends GetxController {
   final products = <Product>[].obs;
   final categories = <ProductCategory>[].obs;
   final quantities = <String, int>{}.obs;
+  final cartItemCount = 0.obs;
+  final cartSubtotal = 0.0.obs;
 
   String get shopSubtitle => '$shopName, $shopArea, $shopSubArea';
+
+  bool get hasCartItems => cartItemCount.value > 0;
 
   @override
   void onInit() {
@@ -38,9 +46,26 @@ class OrderEntryController extends GetxController {
     try {
       categories.assignAll(await _productRepository.getCategories());
       await _loadProducts();
+      await _refreshCartBadge();
     } finally {
       isLoading.value = false;
     }
+  }
+
+  Future<void> _refreshCartBadge() async {
+    cartItemCount.value = _orderRepository.getCartItemCount(shopId);
+    final summary = await _orderRepository.getCartSummary(shopId);
+    cartSubtotal.value = summary.subtotal;
+  }
+
+  Future<void> _syncQuantitiesFromCart() async {
+    final summary = await _orderRepository.getCartSummary(shopId);
+    quantities.clear();
+    for (final line in summary.lines) {
+      quantities[line.sku] =
+          line.isPackaged ? line.packCount! : line.quantity;
+    }
+    quantities.refresh();
   }
 
   Future<void> onCategorySelected(String categoryId) async {
@@ -73,25 +98,34 @@ class OrderEntryController extends GetxController {
           .toList();
     }
     products.assignAll(result);
+    await _syncQuantitiesFromCart();
   }
 
   int quantityFor(String sku) => quantities[sku] ?? 0;
 
-  void incrementQuantity(String sku) {
-    quantities[sku] = quantityFor(sku) + 1;
+  Future<void> incrementQuantity(String sku) async {
+    final next = quantityFor(sku) + 1;
+    quantities[sku] = next;
+    await _orderRepository.setCartQuantity(shopId, sku, quantity: next);
     quantities.refresh();
+    await _refreshCartBadge();
   }
 
-  void decrementQuantity(String sku) {
+  Future<void> decrementQuantity(String sku) async {
     final current = quantityFor(sku);
     if (current > 0) {
-      quantities[sku] = current - 1;
+      final next = current - 1;
+      quantities[sku] = next;
+      await _orderRepository.setCartQuantity(shopId, sku, quantity: next);
       quantities.refresh();
+      await _refreshCartBadge();
     }
   }
 
-  void removeProduct(String sku) {
+  Future<void> removeProduct(String sku) async {
     quantities.remove(sku);
+    await _orderRepository.removeCartLine(shopId, sku);
     quantities.refresh();
+    await _refreshCartBadge();
   }
 }

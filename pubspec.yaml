@@ -87,6 +87,10 @@ flutter:
   generate: true
   assets:
     - assets/images/
+  fonts:
+    - family: SolaimanLipi
+      fonts:
+        - asset: assets/fonts/SolaimanLipi.ttf
 
 flutter_gen:
   output: lib/src/presentation/core/gen

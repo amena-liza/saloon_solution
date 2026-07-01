@@ -36,9 +36,9 @@ class ProductGridCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            AspectRatio(
-              aspectRatio: 1,
+            Expanded(
               child: Container(
+                width: double.infinity,
                 decoration: BoxDecoration(
                   color: shopColors.shopIconBackground,
                   borderRadius: BorderRadius.circular(context.radius.r6),
@@ -46,11 +46,11 @@ class ProductGridCard extends StatelessWidget {
                 child: Icon(
                   Icons.bakery_dining_outlined,
                   color: shopColors.shopIconForeground,
-                  size: 32,
+                  size: 28,
                 ),
               ),
             ),
-            Gap(context.spacing.s6),
+            Gap(context.spacing.s4),
             Row(
               children: [
                 _StepperButton(
@@ -63,6 +63,7 @@ class ProductGridCard extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: context.textStyle.bodyMedium.copyWith(
                       fontWeight: FontWeight.w700,
+                      fontSize: 12,
                     ),
                   ),
                 ),
@@ -75,25 +76,26 @@ class ProductGridCard extends StatelessWidget {
                   icon: Icon(Icons.delete_outline, color: context.color.primary),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
-                  iconSize: 18,
+                  iconSize: 16,
                 ),
               ],
             ),
-            Gap(context.spacing.s4),
+            Gap(context.spacing.s2),
             Text(
               name,
-              style: context.textStyle.bodyMedium.copyWith(fontSize: 12),
-              maxLines: 2,
+              style: context.textStyle.bodyMedium.copyWith(fontSize: 11),
+              maxLines: 1,
               overflow: TextOverflow.ellipsis,
             ),
-            Gap(context.spacing.s2),
             Text(
               '৳${context.formatCurrency(price, includeSuffix: false)}',
               style: context.textStyle.bodyMedium.copyWith(
                 fontWeight: FontWeight.w700,
                 color: context.color.primary,
-                fontSize: 13,
+                fontSize: 12,
               ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ],
         ),

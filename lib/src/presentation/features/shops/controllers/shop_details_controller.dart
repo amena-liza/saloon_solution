@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/di/dependency_injection.dart';
+import '../../../../domain/entities/attendance_entity.dart';
 import '../../../../domain/entities/shop_entity.dart';
 import '../../../../domain/repositories/attendance_repository.dart';
 import '../../../../domain/repositories/shop_repository.dart';
@@ -46,23 +48,28 @@ class ShopDetailsController extends GetxController {
   Future<void> onCheckIn(BuildContext context) async {
     if (isCheckingIn.value) return;
     isCheckingIn.value = true;
+    late final CheckInResult result;
+    final currentShop = shop.value;
     try {
-      final result = await _attendanceRepository.checkIn(shopId);
-      final currentShop = shop.value;
-      if (!context.mounted) return;
-      await context.pushNamed(
-        Routes.checkIn,
-        pathParameters: {'shopId': shopId},
-        extra: {
-          'result': result,
-          'shopName': currentShop?.name ?? '',
-          'shopArea': currentShop?.area ?? '',
-          'shopSubArea': currentShop?.subArea ?? '',
-        },
-      );
+      result = await _attendanceRepository.checkIn(shopId);
     } finally {
       isCheckingIn.value = false;
     }
+
+    final navContext = rootNavigatorKey.currentContext ?? context;
+    if (!navContext.mounted) return;
+
+    await navContext.pushNamed(
+      Routes.checkIn,
+      pathParameters: {'shopId': shopId},
+      extra: {
+        'result': result,
+        'shopName': currentShop?.name ?? '',
+        'shopArea': currentShop?.area ?? '',
+        'shopSubArea': currentShop?.subArea ?? '',
+        'dueAmount': currentShop?.dueAmount ?? 0,
+      },
+    );
   }
 
   void onCallShop() {

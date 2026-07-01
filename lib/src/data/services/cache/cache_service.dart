@@ -9,6 +9,7 @@ enum CacheKey {
   isLoggedIn,
   rememberMe,
   language,
+  dailyCheckInDate,
 }
 
 abstract class CacheService {

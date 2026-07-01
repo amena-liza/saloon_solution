@@ -21,4 +21,9 @@ class Routes {
   static const String checkIn = '/shop/:shopId/check-in';
   static const String cashCollection = '/cash-collection';
   static const String damageEntry = '/damage-entry';
+  static const String damageDeduction = '/shop/:shopId/damage-deduction';
+  static const String shopDamageEntry = '/shop/:shopId/damage-entry';
+  static const String cartSummary = '/shop/:shopId/cart';
+  static const String orderSubmitConfirmation =
+      '/shop/:shopId/order-confirmation';
 }

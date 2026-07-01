@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
+import '../../domain/entities/order_entity.dart';
 import '../../domain/entities/shop_entity.dart';
 import '../gen/l10n/app_localizations.dart';
 import 'app_localization.dart';
@@ -12,6 +13,16 @@ extension CurrencyFormatting on BuildContext {
     final formatted = formatter.format(amount.round());
     if (!includeSuffix) return formatted;
     return '$formatted ${localeCode == 'bn' ? 'টাকা' : 'BDT'}';
+  }
+
+  String formatCurrencyWithSymbol(double amount) {
+    final localeCode = Localizations.localeOf(this).languageCode;
+    final suffix = localeCode == 'bn' ? 'টাকা' : 'BDT';
+    return '৳${formatCurrency(amount, includeSuffix: false)} $suffix';
+  }
+
+  String formatCurrencyCompactSymbol(double amount) {
+    return '৳ ${formatCurrency(amount, includeSuffix: false)}';
   }
 
   String formatCurrencyCompact(double amount) {
@@ -75,6 +86,24 @@ extension ShopTagLocalization on AppLocalizations {
       'shopOrderCategoryBread' => shopOrderCategoryBread,
       'shopOrderCategoryLachcha' => shopOrderCategoryLachcha,
       _ => labelKey,
+    };
+  }
+
+  String syncStatusLabel(SyncStatus status) {
+    return switch (status) {
+      SyncStatus.pending => syncStatusPending,
+      SyncStatus.syncing => syncStatusSyncing,
+      SyncStatus.synced => syncStatusSynced,
+      SyncStatus.failed => syncStatusFailed,
+    };
+  }
+
+  String damageReasonLabel(DamageReason reason) {
+    return switch (reason) {
+      DamageReason.transportDamage => damageReasonTransport,
+      DamageReason.expiredProduct => damageReasonExpired,
+      DamageReason.packagingIssue => damageReasonPackaging,
+      DamageReason.other => damageReasonOther,
     };
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_fonts.dart';
 import 'theme_extensions/extensions.dart';
 
 part 'part/app_bar_theme.dart';
@@ -13,6 +14,7 @@ class $LightThemeData with ThemeExtensions {
   ThemeData call() {
     return ThemeData(
       brightness: Brightness.light,
+      fontFamily: AppFonts.solaimanLipi,
       extensions: <ThemeExtension<dynamic>>[lightColor, textStyle, dimensions],
       colorScheme: ColorScheme.light(primary: lightColor.primary),
       appBarTheme: _AppBarLightTheme()(),
@@ -36,6 +38,7 @@ class $DarkThemeData with ThemeExtensions {
   ThemeData call() {
     return ThemeData(
       brightness: Brightness.dark,
+      fontFamily: AppFonts.solaimanLipi,
       extensions: <ThemeExtension<dynamic>>[darkColor, textStyle, dimensions],
       colorScheme: ColorScheme.dark(primary: darkColor.primary),
       appBarTheme: _AppBarDarkTheme()(),

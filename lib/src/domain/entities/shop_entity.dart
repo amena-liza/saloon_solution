@@ -175,16 +175,6 @@ class Product {
   final String? imageAsset;
 }
 
-class CartLine {
-  const CartLine({
-    required this.sku,
-    required this.quantity,
-  });
-
-  final String sku;
-  final int quantity;
-}
-
 class ProductCategory {
   const ProductCategory({
     required this.id,

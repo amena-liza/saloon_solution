@@ -7,7 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../data/repositories/attendance_repository_impl.dart';
 import '../../data/repositories/authentication_repository_impl.dart';
+import '../../data/repositories/home_repository_impl.dart';
 import '../../data/repositories/locale_repository_impl.dart';
+import '../../data/repositories/damage_repository_impl.dart';
 import '../../data/repositories/order_repository_impl.dart';
 import '../../data/repositories/product_repository_impl.dart';
 import '../../data/repositories/router_repository_impl.dart';
@@ -18,7 +20,9 @@ import '../../data/services/network/interceptor/token_manager.dart';
 import '../../data/services/network/rest_client.dart';
 import '../../domain/repositories/attendance_repository.dart';
 import '../../domain/repositories/authentication_repository.dart';
+import '../../domain/repositories/home_repository.dart';
 import '../../domain/repositories/locale_repository.dart';
+import '../../domain/repositories/damage_repository.dart';
 import '../../domain/repositories/order_repository.dart';
 import '../../domain/repositories/product_repository.dart';
 import '../../domain/repositories/router_repository.dart';
@@ -32,6 +36,7 @@ import '../../presentation/core/application_state/logout_controller/logout_contr
 import '../../presentation/core/application_state/startup_controller/app_startup_controller.dart';
 import '../../presentation/core/router/router_state/router_state_controller.dart';
 import '../../presentation/features/authentication/login/controllers/login_controller.dart';
+import '../../presentation/features/home/controllers/sr_home_controller.dart';
 import '../../presentation/features/shops/controllers/add_shop_controller.dart';
 import '../../presentation/features/shops/controllers/shop_list_controller.dart';
 import '../../presentation/features/splash/controllers/splash_controller.dart';
@@ -108,15 +113,23 @@ abstract final class DependencyInjection {
       permanent: true,
     );
     Get.put<AttendanceRepository>(
-      AttendanceRepositoryImpl(),
+      AttendanceRepositoryImpl(cacheService: Get.find<CacheService>()),
+      permanent: true,
+    );
+    Get.put<HomeRepository>(
+      HomeRepositoryImpl(),
       permanent: true,
     );
     Get.put<ProductRepository>(
       const ProductRepositoryImpl(),
       permanent: true,
     );
+    Get.put<DamageRepository>(
+      DamageRepositoryImpl(),
+      permanent: true,
+    );
     Get.put<OrderRepository>(
-      OrderRepositoryImpl(),
+      OrderRepositoryImpl(Get.find<ProductRepository>()),
       permanent: true,
     );
   }
@@ -162,6 +175,12 @@ abstract final class DependencyInjection {
     Get.lazyPut(LogoutController.new);
     Get.lazyPut(
       () => ShopListController(shopRepository: Get.find<ShopRepository>()),
+    );
+    Get.lazyPut(
+      () => SrHomeController(
+        homeRepository: Get.find<HomeRepository>(),
+        attendanceRepository: Get.find<AttendanceRepository>(),
+      ),
     );
     Get.lazyPut(
       () => AddShopController(shopRepository: Get.find<ShopRepository>()),

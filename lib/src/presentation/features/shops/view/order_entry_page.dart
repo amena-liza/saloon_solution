@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/extensions/app_localization.dart';
 import '../../../../core/extensions/currency_formatting.dart';
+import '../../../core/router/routes.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/loading_indicator.dart';
 import '../controllers/order_entry_controller.dart';
@@ -100,7 +102,7 @@ class OrderEntryPage extends GetView<OrderEntryController> {
                 ),
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
-                  childAspectRatio: 0.62,
+                  childAspectRatio: 0.58,
                   crossAxisSpacing: 8,
                   mainAxisSpacing: 8,
                 ),
@@ -116,10 +118,55 @@ class OrderEntryPage extends GetView<OrderEntryController> {
                 },
               ),
             ),
-            // TODO: cart summary bar
+            Obx(() {
+              if (!controller.hasCartItems) return const SizedBox.shrink();
+              return _OrderReviewButton(controller: controller);
+            }),
           ],
         );
       }),
+    );
+  }
+}
+
+class _OrderReviewButton extends StatelessWidget {
+  const _OrderReviewButton({required this.controller});
+
+  final OrderEntryController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        context.spacing.s16,
+        context.spacing.s8,
+        context.spacing.s16,
+        context.spacing.s16,
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          width: double.infinity,
+          child: FilledButton(
+            onPressed: () => context.pushNamed(
+              Routes.cartSummary,
+              pathParameters: {'shopId': controller.shopId},
+              queryParameters: {'name': controller.shopName},
+            ),
+            style: FilledButton.styleFrom(
+              backgroundColor: context.color.primary,
+              padding: EdgeInsets.symmetric(vertical: context.spacing.s12),
+            ),
+            child: Text(
+              context.locale.shopOrderReview,
+              style: context.textStyle.bodyMedium.copyWith(
+                color: context.color.onPrimary,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -53,6 +53,14 @@ class ProductRepositoryImpl implements ProductRepository {
       unitWeight: '১৫০ গ্রাম',
       isAiSuggested: false,
     ),
+    Product(
+      sku: 'BD-CAK-001',
+      name: 'জন্মদিনের চকলেট কেক',
+      category: 'cookies',
+      price: 845,
+      unitWeight: 'পিস',
+      isAiSuggested: true,
+    ),
   ];
 
   static const _categories = [
@@ -61,6 +69,12 @@ class ProductRepositoryImpl implements ProductRepository {
     ProductCategory(id: 'bread_biscuit', labelKey: 'shopOrderCategoryBread'),
     ProductCategory(id: 'lachcha', labelKey: 'shopOrderCategoryLachcha'),
   ];
+
+  @override
+  Future<List<Product>> getAllProducts() async {
+    await Future<void>.delayed(const Duration(milliseconds: 50));
+    return _products;
+  }
 
   @override
   Future<List<Product>> getProducts({String? category}) async {

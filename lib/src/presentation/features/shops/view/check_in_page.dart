@@ -146,7 +146,16 @@ class CheckInPage extends GetView<CheckInController> {
                 Gap(context.spacing.s8),
                 Expanded(
                   child: FilledButton(
-                    onPressed: () => context.pushNamed(Routes.damageEntry),
+                    onPressed: () => context.pushNamed(
+                      Routes.damageDeduction,
+                      pathParameters: {
+                        'shopId': controller.checkInResult.shopId,
+                      },
+                      extra: {
+                        'shopName': controller.shopName,
+                        'dueAmount': controller.dueAmount,
+                      },
+                    ),
                     style: FilledButton.styleFrom(
                       backgroundColor: const Color(0xFFE8E8E8),
                       foregroundColor: context.color.text.primary,

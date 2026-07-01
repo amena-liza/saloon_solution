@@ -12,12 +12,14 @@ class CheckInController extends GetxController {
     required this.shopName,
     required this.shopArea,
     required this.shopSubArea,
+    required this.dueAmount,
   });
 
   final CheckInResult checkInResult;
   final String shopName;
   final String shopArea;
   final String shopSubArea;
+  final double dueAmount;
 
   String formatCheckedInTime(BuildContext context) {
     final localeCode = Localizations.localeOf(context).languageCode;

@@ -12,6 +12,7 @@ StatefulShellRoute _shellRoutes() {
             path: Routes.home,
             name: Routes.home,
             pageBuilder: (context, state) {
+              Get.find<SrHomeController>();
               return const MaterialPage(child: HomePage());
             },
           ),

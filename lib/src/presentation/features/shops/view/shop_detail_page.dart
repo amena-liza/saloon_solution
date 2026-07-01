@@ -31,6 +31,13 @@ class _ShopDetailPageState extends State<ShopDetailPage> {
     _controller = Get.find<ShopDetailsController>(
       tag: widget.shopId,
     );
+    _controller.isCheckingIn.value = false;
+  }
+
+  @override
+  void activate() {
+    super.activate();
+    _controller.isCheckingIn.value = false;
   }
 
   @override
